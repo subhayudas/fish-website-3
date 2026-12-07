@@ -182,9 +182,9 @@ export const copy = {
   en: {
     localeName: "FR",
     navigation: { market: "The Market", menu: "Chef’s Menu", catering: "Catering", story: "Our Story", contact: "Visit Us", call: "Call to order", open: "Open menu", close: "Close menu" },
-    hero: { title: "Montréal’s fresh fish market since 1975.", body: "Hand-selected daily by our fishmongers. Trusted by Montréal families and top chefs for over 50 years.", primary: "Order online" },
+    hero: { title: "Montréal’s fresh fish market since 1975.", body: "Hand-selected daily by our fishmongers. Trusted by Montréal families and top chefs for over 50 years.", primary: "Call us" },
     trust: ["Fresh daily", "Fully traceable", "Expert fishmongers", "Fast delivery", "Sourced with care"],
-    counter: { title: "Shop by category", body: "Our selection changes with every delivery.", order: "Order online", viewAll: "View all" },
+    counter: { title: "Shop by category", body: "Our selection changes with every delivery.", order: "Call us", viewAll: "View all" },
     chef: { eyebrow: "Meet Chef Paul", title: "Four decades of experience, served fresh every day.", body: "With more than 40 years of experience in Montréal restaurants, Chef Paul brings restaurant-level craft to the neighbourhood fish market.", specialties: ["Chowders", "Bisques", "Tartares", "Paella", "Lobster rolls", "Fish and chips"] },
     dishes: { eyebrow: "Chef-prepared", title: "Made here. Ready for your table.", body: "Fresh lobster meat shelled in-house, blended with house-seasoned mayonnaise, and served on a locally sourced brioche bun." },
     catering: {
@@ -205,9 +205,9 @@ export const copy = {
   fr: {
     localeName: "EN",
     navigation: { market: "La poissonnerie", menu: "Menu du chef", catering: "Service traiteur", story: "Notre histoire", contact: "Nous visiter", call: "Commander par téléphone", open: "Ouvrir le menu", close: "Fermer le menu" },
-    hero: { title: ["Le marché de poissons frais", "de Montréal depuis 1975."], body: ["Sélectionné chaque jour à la main par nos poissonniers.", "La confiance des familles montréalaises et des grands chefs depuis plus de 50 ans."], primary: "Commander en ligne" },
+    hero: { title: ["Le marché de poissons frais", "de Montréal depuis 1975."], body: ["Sélectionné chaque jour à la main par nos poissonniers.", "La confiance des familles montréalaises et des grands chefs depuis plus de 50 ans."], primary: "Appelez-nous" },
     trust: ["Frais chaque jour", "Pleinement traçable", "Poissonniers d’expérience", "Livraison rapide", "Sélectionné avec soin"],
-    counter: { title: "Magasiner par catégorie", body: "Notre sélection change à chaque arrivage.", order: "Commander en ligne", viewAll: "Tout voir" },
+    counter: { title: "Magasiner par catégorie", body: "Notre sélection change à chaque arrivage.", order: "Appelez-nous", viewAll: "Tout voir" },
     chef: { eyebrow: "Rencontrez le chef Paul", title: "Quatre décennies d’expérience, servies fraîches chaque jour.", body: "Fort de plus de 40 ans dans les restaurants montréalais, le chef Paul apporte un savoir-faire de niveau restaurant à la poissonnerie de quartier.", specialties: ["Chaudrées", "Bisques", "Tartares", "Paella", "Guédilles au homard", "Fish and chips"] },
     dishes: { eyebrow: "Préparé par le chef", title: "Cuisiné ici. Prêt pour votre table.", body: "Chair de homard fraîche décortiquée sur place, mayonnaise assaisonnée maison et brioche provenant d’un fournisseur local." },
     catering: {
@@ -233,7 +233,7 @@ export const faqItems = {
       id: "delivery",
       question: "Do you deliver, and how much does it cost?",
       // TODO: confirm exact delivery zones/pricing before launch.
-      answer: "Yes, we deliver across Montreal. Delivery cost and minimum order depend on your address. Check at checkout for exact pricing.",
+      answer: "Yes, we deliver across Montreal. Delivery cost and minimum order depend on your address. Call us for exact pricing.",
     },
     {
       id: "freshness",
@@ -243,7 +243,7 @@ export const faqItems = {
     {
       id: "pickup",
       question: "Can I place an order and pick it up in-store?",
-      answer: "Yes, place your order ahead and pick it up at the market when it’s ready.",
+      answer: "Yes. Call us to place your order, then pick it up at the market when it’s ready.",
     },
     {
       id: "catering",
@@ -255,7 +255,7 @@ export const faqItems = {
     {
       id: "payment",
       question: "What payment methods do you accept?",
-      answer: "For online orders, we accept all major credit cards. In store, we accept credit, debit, and cash.",
+      answer: "In store, we accept credit, debit, and cash. Call us to place an order.",
     },
   ],
   fr: [
@@ -263,7 +263,7 @@ export const faqItems = {
       id: "delivery",
       question: "Livrez-vous, et combien cela coûte-t-il?",
       // TODO: confirmer les zones et tarifs de livraison avant le lancement.
-      answer: "Oui, nous livrons partout à Montréal. Le coût et le minimum dépendent de votre adresse. Vérifiez au moment de la commande.",
+      answer: "Oui, nous livrons partout à Montréal. Le coût et le minimum dépendent de votre adresse. Appelez-nous pour le prix exact.",
     },
     {
       id: "freshness",
@@ -273,7 +273,7 @@ export const faqItems = {
     {
       id: "pickup",
       question: "Puis-je commander et récupérer en magasin?",
-      answer: "Oui, passez votre commande à l’avance et récupérez-la à la poissonnerie lorsqu’elle est prête.",
+      answer: "Oui. Appelez-nous pour passer votre commande, puis récupérez-la à la poissonnerie lorsqu’elle est prête.",
     },
     {
       id: "catering",
@@ -285,7 +285,7 @@ export const faqItems = {
     {
       id: "payment",
       question: "Quels modes de paiement acceptez-vous?",
-      answer: "Pour les commandes en ligne, nous acceptons toutes les cartes de crédit principales. En magasin, nous acceptons le crédit, le débit et l’argent comptant.",
+      answer: "En magasin, nous acceptons le crédit, le débit et l’argent comptant. Appelez-nous pour passer une commande.",
     },
   ],
 } as const;
