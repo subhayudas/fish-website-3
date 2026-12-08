@@ -33,6 +33,10 @@ const archiveGallery = [
 
 function Arrow() { return <span className="cta-arrow" aria-hidden="true">↗</span>; }
 
+function callUsLabel(locale: Locale) {
+  return locale === "en" ? "Call us" : "Appelez-nous";
+}
+
 function IconMapPin({ className = "visit-us-icon" }: { className?: string }) {
   return (
     <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -183,7 +187,7 @@ function FaqSection({ locale }: { locale: Locale }) {
       </div>
       <div className="faq-closing">
         <a className="order-online-cta" href={business.telephoneHref}>
-          {locale === "en" ? "Order online" : "Commander en ligne"}
+          {callUsLabel(locale)}
           <Arrow />
         </a>
       </div>
@@ -277,7 +281,7 @@ function TrustSection({ locale }: { locale: Locale }) {
       </div>
       <div className="category-shop-actions reveal">
         <a className="order-online-cta" href={business.telephoneHref}>
-          {copy[locale].counter.order}
+          {callUsLabel(locale)}
           <Arrow />
         </a>
       </div>
@@ -445,7 +449,10 @@ export default function SeafoodSite({ locale, page, category }: Props) {
               FR
             </button>
           </div>
-          <a className="call-link" href={business.telephoneHref}>{locale === "en" ? "Order Online" : "Commander en ligne"}<Arrow /></a>
+          <a className="call-link" href={business.telephoneHref}>
+            {callUsLabel(locale)}
+            <Arrow />
+          </a>
           <button ref={menuButton} className={`menu-toggle ${menuOpen ? "open" : ""}`} onClick={() => setMenuOpen((open) => !open)} aria-expanded={menuOpen} aria-controls="mobile-menu" aria-label={menuOpen ? t.navigation.close : t.navigation.open}><span /><span /></button>
         </div>
       </header>
@@ -511,7 +518,10 @@ function Home({ locale }: { locale: Locale }) {
               : t.hero.body}
           </p>
           <div className="hero-actions">
-            <a className="primary-cta" href={business.telephoneHref}>{t.hero.primary}<Arrow /></a>
+            <a className="primary-cta" href={business.telephoneHref}>
+              {callUsLabel(locale)}
+              <Arrow />
+            </a>
           </div>
         </div>
         <a className="scroll-marker" href="#shop"><span />{locale === "en" ? "Discover" : "Découvrir"}</a>
@@ -522,22 +532,37 @@ function Home({ locale }: { locale: Locale }) {
       <section className="category-shop section-light" id="shop">
         <div className="category-shop-intro reveal">
           <h2>{t.counter.title}</h2>
-          <p>{t.counter.body}</p>
+          {process.env.NODE_ENV === "production" ? (
+            <p className="category-shop-wip">
+              {locale === "en"
+                ? "Work in progress. We are currently taking pictures so we can put up all of our products and fish. It will be ready soon."
+                : "Travaux en cours. Nous prenons actuellement des photos afin de présenter tous nos produits et nos poissons. Ce sera prêt bientôt."}
+            </p>
+          ) : (
+            <p>{t.counter.body}</p>
+          )}
         </div>
-        <div className="category-shop-grid reveal">
-          {shopCategories.map((category) => (
-            <Link className="category-card" href={categoryHref(category.slug)} key={category.slug}>
-              <img src={categoryThumbnail(shopCategoryImages[category.slug as keyof typeof shopCategoryImages])} alt="" aria-hidden="true" width="400" height="400" loading="lazy" />
-              <span className="category-card-label">{category.name}</span>
-            </Link>
-          ))}
-          <Link className="category-card category-card-all" href={routeMap[locale].market}>
-            <span className="category-card-label">{t.counter.viewAll} <i aria-hidden="true">→</i></span>
-          </Link>
-        </div>
-        <div className="category-shop-actions reveal">
-          <a className="order-online-cta" href={business.telephoneHref}>{t.counter.order}<Arrow /></a>
-        </div>
+        {process.env.NODE_ENV !== "production" && (
+          <>
+            <div className="category-shop-grid reveal">
+              {shopCategories.map((category) => (
+                <Link className="category-card" href={categoryHref(category.slug)} key={category.slug}>
+                  <img src={categoryThumbnail(shopCategoryImages[category.slug as keyof typeof shopCategoryImages])} alt="" aria-hidden="true" width="400" height="400" loading="lazy" />
+                  <span className="category-card-label">{category.name}</span>
+                </Link>
+              ))}
+              <Link className="category-card category-card-all" href={routeMap[locale].market}>
+                <span className="category-card-label">{t.counter.viewAll} <i aria-hidden="true">→</i></span>
+              </Link>
+            </div>
+            <div className="category-shop-actions reveal">
+              <a className="order-online-cta" href={business.telephoneHref}>
+                {callUsLabel(locale)}
+                <Arrow />
+              </a>
+            </div>
+          </>
+        )}
       </section>
 
       <TrustSection locale={locale} />
@@ -549,7 +574,7 @@ function Home({ locale }: { locale: Locale }) {
           <h2>{t.catering.title}</h2>
           <p>{t.catering.body}</p>
           <div className="catering-actions">
-            <Link className="primary-cta coral-cta" href={routeMap[locale].quote}>{t.catering.primary}<Arrow /></Link>
+            <a className="primary-cta coral-cta" href={business.telephoneHref}>{callUsLabel(locale)}<Arrow /></a>
             <a className="catering-call-link" href={business.telephoneHref}>
               {t.catering.secondaryPrefix} {business.telephone}
             </a>
@@ -674,7 +699,10 @@ function MarketCategoryPage({ locale, category }: { locale: Locale; category: Ma
         ))}
       </div>
       <div className="category-page-cta reveal">
-        <a className="order-online-cta" href={business.telephoneHref}>{locale === "en" ? "Order online" : "Commander en ligne"}<Arrow /></a>
+        <a className="order-online-cta" href={business.telephoneHref}>
+          {callUsLabel(locale)}
+          <Arrow />
+        </a>
       </div>
     </section>
   );
@@ -695,7 +723,7 @@ function MenuPage({ locale }: { locale: Locale }) {
       <div className="menu-groups reveal">
         {filtered.length ? filtered.map((group, index) => <section key={group.title}><header><span>0{index + 1}</span><h3>{group.title}</h3></header><ul>{group.items.map((item) => <li key={item}>{item}<span>{locale === "en" ? "Ask about today" : "Selon les arrivages"}</span></li>)}</ul></section>) : <p className="no-results">{locale === "en" ? "No menu items match that search." : "Aucun plat ne correspond à cette recherche."}</p>}
       </div>
-      <div className="lobster-feature reveal"><img src="/sherbrooke/lobster-roll.webp" alt={locale === "en" ? "Poissonnerie Sherbrooke lobster roll served on a brioche bun" : "Guédille au homard de la Poissonnerie Sherbrooke servie sur brioche"} width="2400" height="1586" loading="lazy" /><div className="liquid-panel"><span className="eyebrow">{locale === "en" ? "The signature" : "La signature"}</span><h2>{locale === "en" ? "The lobster roll." : "La guédille au homard."}</h2><p>{copy[locale].dishes.body}</p><a className="primary-cta coral-cta" href={business.telephoneHref}>{locale === "en" ? "Call to order" : "Commander par téléphone"}<Arrow /></a></div></div>
+      <div className="lobster-feature reveal"><img src="/sherbrooke/lobster-roll.webp" alt={locale === "en" ? "Poissonnerie Sherbrooke lobster roll served on a brioche bun" : "Guédille au homard de la Poissonnerie Sherbrooke servie sur brioche"} width="2400" height="1586" loading="lazy" /><div className="liquid-panel"><span className="eyebrow">{locale === "en" ? "The signature" : "La signature"}</span><h2>{locale === "en" ? "The lobster roll." : "La guédille au homard."}</h2><p>{copy[locale].dishes.body}</p><a className="primary-cta coral-cta" href={business.telephoneHref}>{callUsLabel(locale)}<Arrow /></a></div></div>
     </section>
   );
 }
@@ -707,7 +735,7 @@ function CateringPage({ locale }: { locale: Locale }) {
       <div className="catering-overview reveal"><span className="section-number">01</span><div><span className="eyebrow dark">{t.eyebrow}</span><h2>{t.title}</h2></div><p>{t.body}</p></div>
       <div className="catering-types reveal">{(locale === "en" ? [["Corporate lunches", "Fresh, composed menus that travel well."], ["Cocktail receptions", "Oysters, tartares and seafood bites."], ["Family gatherings", "Hot or cold platters sized for the table."]] : [["Dîners corporatifs", "Des menus frais et soignés qui voyagent bien."], ["Cocktails", "Huîtres, tartares et bouchées de la mer."], ["Réunions de famille", "Plateaux chauds ou froids pour toute la table."]]).map(([title, body], index) => <article key={title}><span>0{index + 1}</span><h3>{title}</h3><p>{body}</p></article>)}</div>
       <div className="category-shop-actions reveal" style={{ marginBottom: "80px" }}>
-        <Link className="order-online-cta" href={routeMap[locale].quote}>{t.primary}<Arrow /></Link>
+        <a className="order-online-cta" href={business.telephoneHref}>{callUsLabel(locale)}<Arrow /></a>
       </div>
     </section>
   );
