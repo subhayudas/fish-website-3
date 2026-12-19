@@ -184,15 +184,14 @@ export const copy = {
     navigation: { market: "The Market", menu: "Chef’s Menu", catering: "Catering", story: "Our Story", contact: "Visit Us", call: "Call to order", open: "Open menu", close: "Close menu" },
     hero: { title: "Montréal’s fresh fish market since 1968.", body: "Hand-selected daily by our fishmongers. Trusted by Montréal families and top chefs for over 50 years.", primary: "Call us" },
     trust: ["Fresh daily", "Fully traceable", "Expert fishmongers", "Fast delivery", "Sourced with care"],
-    counter: { title: "Shop by category", body: "Our selection changes with every delivery.", order: "Call us", viewAll: "View all" },
+    counter: { title: "Shop by category", body: "Work in progress. We are currently taking pictures of all products.", order: "Call us", viewAll: "View all" },
     chef: { eyebrow: "Meet Chef Paul", title: "Four decades of experience, served fresh every day.", body: "With more than 40 years of experience in Montréal restaurants, Chef Paul brings restaurant-level craft to the neighbourhood fish market.", specialties: ["Chowders", "Bisques", "Tartares", "Paella", "Lobster rolls", "Fish and chips"] },
     dishes: { eyebrow: "Chef-prepared", title: "Made here. Ready for your table.", body: "Fresh lobster meat shelled in-house, blended with house-seasoned mayonnaise, and served on a locally sourced brioche bun." },
     catering: {
       eyebrow: "Catering & gatherings",
       title: "Let us cater your next event.",
-      body: "Custom seafood platters for family gatherings, celebrations, and corporate events, prepared by our chefs and ready when you need them.",
-      primary: "Plan my event",
-      secondaryPrefix: "Or call us at",
+      body: "Custom seafood platters for family gatherings, celebrations, and corporate events, prepared by our chefs and ready when you need them. Call the market to arrange catering.",
+      primary: "Call us",
     },
     visit: { eyebrow: "Visit the market", title: "Your neighbourhood fishmonger, on Sherbrooke West.", directions: "Get directions", call: "Call the store", email: "Send a request" },
     homeVisit: { eyebrow: "Visit us", title: "Come see us in person.", directions: "Get directions" },
@@ -207,15 +206,14 @@ export const copy = {
     navigation: { market: "La poissonnerie", menu: "Menu du chef", catering: "Service traiteur", story: "Notre histoire", contact: "Nous visiter", call: "Commander par téléphone", open: "Ouvrir le menu", close: "Fermer le menu" },
     hero: { title: ["Le marché de poissons frais", "de Montréal depuis 1968."], body: ["Sélectionné chaque jour à la main par nos poissonniers.", "La confiance des familles montréalaises et des grands chefs depuis plus de 50 ans."], primary: "Appelez-nous" },
     trust: ["Frais chaque jour", "Pleinement traçable", "Poissonniers d’expérience", "Livraison rapide", "Sélectionné avec soin"],
-    counter: { title: "Magasiner par catégorie", body: "Notre sélection change à chaque arrivage.", order: "Appelez-nous", viewAll: "Tout voir" },
+    counter: { title: "Magasiner par catégorie", body: "Travaux en cours. Nous prenons actuellement des photos de tous les produits.", order: "Appelez-nous", viewAll: "Tout voir" },
     chef: { eyebrow: "Rencontrez le chef Paul", title: "Quatre décennies d’expérience, servies fraîches chaque jour.", body: "Fort de plus de 40 ans dans les restaurants montréalais, le chef Paul apporte un savoir-faire de niveau restaurant à la poissonnerie de quartier.", specialties: ["Chaudrées", "Bisques", "Tartares", "Paella", "Guédilles au homard", "Fish and chips"] },
     dishes: { eyebrow: "Préparé par le chef", title: "Cuisiné ici. Prêt pour votre table.", body: "Chair de homard fraîche décortiquée sur place, mayonnaise assaisonnée maison et brioche provenant d’un fournisseur local." },
     catering: {
       eyebrow: "Traiteur et réceptions",
       title: "Confiez-nous votre prochain événement.",
-      body: "Plateaux de fruits de mer sur mesure pour réunions de famille, célébrations et événements corporatifs, préparés par nos chefs et prêts au moment voulu.",
-      primary: "Planifier mon événement",
-      secondaryPrefix: "Ou appelez-nous au",
+      body: "Plateaux de fruits de mer sur mesure pour réunions de famille, célébrations et événements corporatifs, préparés par nos chefs et prêts au moment voulu. Appelez la poissonnerie pour organiser le service traiteur.",
+      primary: "Appelez-nous",
     },
     visit: { eyebrow: "Visitez la poissonnerie", title: "Votre poissonnier de quartier, sur Sherbrooke Ouest.", directions: "Itinéraire", call: "Appeler la poissonnerie", email: "Envoyer une demande" },
     homeVisit: { eyebrow: "Nous visiter", title: "Venez nous voir en personne.", directions: "Obtenir l’itinéraire" },
@@ -248,9 +246,7 @@ export const faqItems = {
     {
       id: "catering",
       question: "Do you offer custom catering platters?",
-      answerBefore: "Yes, for corporate events, celebrations, and family gatherings. ",
-      quoteLabel: "Request a quote",
-      answerAfter: " or call us to discuss your event.",
+      answer: "Yes, for corporate events, celebrations, and family gatherings. Call us to arrange catering for your event.",
     },
     {
       id: "payment",
@@ -278,9 +274,7 @@ export const faqItems = {
     {
       id: "catering",
       question: "Offrez-vous des plateaux traiteur sur mesure?",
-      answerBefore: "Oui, pour les événements corporatifs, les célébrations et les réunions de famille. ",
-      quoteLabel: "Demandez un devis",
-      answerAfter: " ou appelez-nous pour en discuter.",
+      answer: "Oui, pour les événements corporatifs, les célébrations et les réunions de famille. Appelez-nous pour organiser le service traiteur de votre événement.",
     },
     {
       id: "payment",
@@ -288,6 +282,85 @@ export const faqItems = {
       answer: "En magasin, nous acceptons le crédit, le débit et l’argent comptant. Appelez-nous pour passer une commande.",
     },
   ],
+} as const;
+
+export const holidayHours = {
+  en: [
+    { date: "December 24", hours: "8:00 AM to 5:00 PM", closed: false },
+    { date: "December 25", hours: "Closed", closed: true },
+    { date: "December 26", hours: "12:00 PM to 5:00 PM", closed: false },
+    { date: "December 31", hours: "8:00 AM to 5:00 PM", closed: false },
+    { date: "January 1", hours: "Closed", closed: true },
+    { date: "January 2", hours: "Closed", closed: true },
+    { date: "January 3", hours: "10:00 AM to 5:30 PM", closed: false },
+  ],
+  fr: [
+    { date: "24 décembre", hours: "8 h à 17 h", closed: false },
+    { date: "25 décembre", hours: "Fermé", closed: true },
+    { date: "26 décembre", hours: "12 h à 17 h", closed: false },
+    { date: "31 décembre", hours: "8 h à 17 h", closed: false },
+    { date: "1er janvier", hours: "Fermé", closed: true },
+    { date: "2 janvier", hours: "Fermé", closed: true },
+    { date: "3 janvier", hours: "10 h à 17 h 30", closed: false },
+  ],
+} as const;
+
+export const holidayMenu = {
+  en: [
+    { name: "Greek salad", detail: "", price: "$10 / person" },
+    { name: "Housemade dumplings", detail: "Wild mushroom filling.", price: "$3 each" },
+    { name: "Grilled lamb chops", detail: "New Zealand lamb.", price: "$10 each" },
+    { name: "Fried calamari", detail: "Spicy mayo or tartar sauce.", price: "$25 / person" },
+    { name: "Duo tartare", detail: "Salmon and tuna.", price: "$40 / person" },
+    { name: "Chef’s signature mixed seafood paella", detail: "Calamari, mussels, shrimp, scallops and white fish.", price: "$30 / person" },
+    { name: "Oven roasted Corsican-style branzino", detail: "Sea bass with cherry tomatoes, garlic, olives, capers, olive oil and lemon juice.", price: "$32 / person" },
+    { name: "Sautéed jumbo garlic shrimp", detail: "", price: "$45 / person" },
+    { name: "Osso buco", detail: "Milk-fed veal, Italian-style, served with pasta.", price: "$32 / person" },
+    { name: "Braised lamb shank", detail: "Mediterranean-style with homemade Porto reduction, served with pasta.", price: "$32 / person" },
+  ],
+  fr: [
+    { name: "Salade grecque", detail: "", price: "10 $ / pers." },
+    { name: "Dumplings faits maison", detail: "Farce aux champignons sauvages.", price: "3 $ ch." },
+    { name: "Côte d’agneau grillée", detail: "Agneau de Nouvelle-Zélande.", price: "10 $ ch." },
+    { name: "Calamars frits", detail: "Mayonnaise épicée ou sauce tartare.", price: "25 $ / pers." },
+    { name: "Duo tartare", detail: "Saumon et thon.", price: "40 $ / pers." },
+    { name: "Paella de fruits de mer mélangés signature du chef", detail: "Calamars, moules, crevettes, pétoncles et poissons blancs.", price: "30 $ / pers." },
+    { name: "Branzino rôti au four, façon corse", detail: "Bar de mer, tomates cerises, ail, olives, câpres, huile d’olive et jus de citron.", price: "32 $ / pers." },
+    { name: "Crevettes géantes à l’ail sautées", detail: "", price: "45 $ / pers." },
+    { name: "Osso buco", detail: "Veau nourri au lait, à l’italienne, servi avec des pâtes.", price: "32 $ / pers." },
+    { name: "Jarret d’agneau braisé", detail: "Style méditerranéen, réduction de porto maison, servi avec des pâtes.", price: "32 $ / pers." },
+  ],
+} as const;
+
+export const holidayCopy = {
+  en: {
+    navMenu: "Holiday menu",
+    navHours: "Holiday hours",
+    heroCta: "See holiday menu",
+    ribbon: "Holiday menu available December 21 to 31",
+    menuEyebrow: "Chef Paul’s holiday table",
+    menuTitle: "The holiday menu, ready to order.",
+    menuBody: "Call the market to reserve these dishes. The holiday menu is available December 21 to 31, 2026.",
+    hoursEyebrow: "Holiday hours 2026 and 2027",
+    hoursTitle: "Plan your visit around the holidays.",
+    hoursBody: "Regular hours resume outside these dates. Call ahead for holiday orders and pickup times.",
+    hoursGreeting: "Happy holidays from the Poissonnerie Sherbrooke team.",
+    order: "Call to order",
+  },
+  fr: {
+    navMenu: "Menu des Fêtes",
+    navHours: "Heures des Fêtes",
+    heroCta: "Voir le menu des Fêtes",
+    ribbon: "Menu des Fêtes disponible du 21 au 31 décembre",
+    menuEyebrow: "La table des Fêtes du chef Paul",
+    menuTitle: "Le menu des Fêtes, prêt à commander.",
+    menuBody: "Appelez la poissonnerie pour réserver ces plats. Le menu des Fêtes est disponible du 21 au 31 décembre 2026.",
+    hoursEyebrow: "Heures des Fêtes 2026 et 2027",
+    hoursTitle: "Planifiez votre visite pendant les Fêtes.",
+    hoursBody: "Les heures habituelles reprennent en dehors de ces dates. Appelez à l’avance pour les commandes et les cueillettes des Fêtes.",
+    hoursGreeting: "Joyeuses fêtes de la part de l’équipe Poissonnerie Sherbrooke.",
+    order: "Commander par téléphone",
+  },
 } as const;
 
 export const photographyCredits = [

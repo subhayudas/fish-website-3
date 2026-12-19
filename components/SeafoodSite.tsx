@@ -6,8 +6,9 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
-import { business, categoryPlaceholderProducts, copy, faqItems, isMarketCategorySlug, Locale, marketCategories, marketCategoryPath, MarketCategorySlug, menuGroups, PageKey, photographyCredits, routeMap, shopCategoryImages, shopCategorySlugs, trustSection } from "@/lib/content";
+import { business, categoryPlaceholderProducts, copy, faqItems, holidayCopy, holidayHours, holidayMenu, isMarketCategorySlug, Locale, marketCategories, marketCategoryPath, MarketCategorySlug, menuGroups, PageKey, photographyCredits, routeMap, shopCategoryImages, trustSection } from "@/lib/content";
 import { readStoredLocale, restoreStashedScrollPosition, stashScrollPosition, writeStoredLocale } from "@/lib/locale";
+import HolidayBackground from "@/components/HolidayBackground";
 
 const pageHero = {
   market: { image: "/sherbrooke/salmon.webp", en: ["The market", "Today’s sea, selected by hand."], fr: ["La poissonnerie", "La mer du jour, choisie à la main."] },
@@ -95,6 +96,9 @@ function VisitUsSection({ locale }: { locale: Locale }) {
               <strong>{locale === "en" ? "Hours" : "Heures"}</strong>
               <div className="visit-us-hours">
                 {business.hours[locale].map((row) => <p key={row}>{row}</p>)}
+                <a className="visit-us-holiday-link" href={`${routeMap[locale].home}#holiday-hours`}>
+                  {locale === "en" ? "See holiday hours" : "Voir les heures des Fêtes"}
+                </a>
               </div>
             </div>
           </li>
@@ -171,15 +175,7 @@ function FaqSection({ locale }: { locale: Locale }) {
                 <IconChevron open={open} />
               </summary>
               <div id={panelId} className="faq-panel-inner" role="region" aria-labelledby={buttonId}>
-                {"quoteLabel" in item ? (
-                  <p>
-                    {item.answerBefore}
-                    <Link href={routeMap[locale].quote}>{item.quoteLabel}</Link>
-                    {item.answerAfter}
-                  </p>
-                ) : (
-                  <p>{item.answer}</p>
-                )}
+                <p>{item.answer}</p>
               </div>
             </details>
           );
@@ -190,6 +186,92 @@ function FaqSection({ locale }: { locale: Locale }) {
           {callUsLabel(locale)}
           <Arrow />
         </a>
+      </div>
+    </section>
+  );
+}
+
+function HolidaySnow() {
+  return (
+    <div className="holiday-snow" aria-hidden="true">
+      {Array.from({ length: 16 }, (_, index) => <span key={index} />)}
+    </div>
+  );
+}
+
+function HolidayLights() {
+  return (
+    <div className="holiday-lights" aria-hidden="true">
+      {Array.from({ length: 14 }, (_, index) => <i key={index} />)}
+    </div>
+  );
+}
+
+function HolidayMenuSection({ locale, compact = false }: { locale: Locale; compact?: boolean }) {
+  const t = holidayCopy[locale];
+  const items = holidayMenu[locale];
+
+  return (
+    <section id="holiday-menu" className={`holiday-menu ${compact ? "compact" : ""}`} aria-labelledby="holiday-menu-title">
+      <HolidayLights />
+      <div className="holiday-menu-intro reveal">
+        <span className="holiday-kicker">{t.menuEyebrow}</span>
+        <h2 id="holiday-menu-title">{t.menuTitle}</h2>
+        <p>{t.menuBody}</p>
+      </div>
+      <div className="holiday-menu-layout">
+        <div className="holiday-menu-photo reveal">
+          <img src="/seafood/paella.jpg" alt={locale === "en" ? "Chef Paul’s mixed seafood paella" : "Paella de fruits de mer du chef Paul"} width="1200" height="800" loading="lazy" />
+          <div className="holiday-menu-photo-caption">
+            <span>{locale === "en" ? "Available December 21 to 31" : "Disponible du 21 au 31 décembre"}</span>
+            <strong>{locale === "en" ? "Call to reserve" : "Appelez pour réserver"}</strong>
+          </div>
+        </div>
+        <ol className="holiday-menu-list reveal">
+          {items.map((item, index) => (
+            <li key={item.name}>
+              <span className="holiday-menu-index">{String(index + 1).padStart(2, "0")}</span>
+              <div>
+                <h3>{item.name}</h3>
+                {item.detail ? <p>{item.detail}</p> : null}
+              </div>
+              <strong className="holiday-menu-price">{item.price}</strong>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <div className="holiday-menu-actions reveal">
+        <a className="primary-cta holiday-menu-cta" href={business.telephoneHref}>
+          {t.order}
+          <Arrow />
+        </a>
+      </div>
+    </section>
+  );
+}
+
+function HolidayHoursSection({ locale }: { locale: Locale }) {
+  const t = holidayCopy[locale];
+  const rows = holidayHours[locale];
+
+  return (
+    <section id="holiday-hours" className="holiday-hours" aria-labelledby="holiday-hours-title">
+      <HolidayBackground />
+      <div className="holiday-hours-content">
+        <div className="holiday-hours-intro reveal">
+          <span className="holiday-kicker">{t.hoursEyebrow}</span>
+          <h2 id="holiday-hours-title">{t.hoursTitle}</h2>
+          <p>{t.hoursBody}</p>
+        </div>
+        <ul className="holiday-hours-grid reveal">
+          {rows.map((row) => (
+            <li key={row.date} className={row.closed ? "is-closed" : ""}>
+              <span>{row.date}</span>
+              <strong>{row.hours}</strong>
+            </li>
+          ))}
+        </ul>
+        <p className="holiday-hours-greeting reveal">{t.hoursGreeting}</p>
       </div>
     </section>
   );
@@ -301,10 +383,6 @@ function responsiveImage(image: string) {
   return image.replace(/\.webp$/, "-768.webp");
 }
 
-function categoryThumbnail(image: string) {
-  return image.replace(/\.webp$/, "-thumb.webp");
-}
-
 type Props = { locale: Locale; page: PageKey; category?: MarketCategorySlug };
 
 export default function SeafoodSite({ locale, page, category }: Props) {
@@ -356,16 +434,36 @@ export default function SeafoodSite({ locale, page, category }: Props) {
   }, [menuOpen]);
 
   useEffect(() => {
-    const nodes = document.querySelectorAll(".reveal");
+    const nodes = document.querySelectorAll<HTMLElement>(".reveal");
+    const markRevealed = (node: Element) => {
+      node.setAttribute("data-revealed", "");
+      node.classList.add("visible");
+    };
+
     if (!("IntersectionObserver" in window)) {
-      nodes.forEach((node) => node.classList.add("visible"));
+      nodes.forEach(markRevealed);
       return;
     }
+
     const observer = new IntersectionObserver(
-      (entries) => entries.forEach((entry) => entry.target.classList.toggle("visible", entry.isIntersecting)),
-      { threshold: 0.12 },
+      (entries) => {
+        entries.forEach((entry) => {
+          const scrolledPast = entry.boundingClientRect.bottom <= (entry.rootBounds?.top ?? 0);
+          if (!entry.isIntersecting && !scrolledPast) return;
+          markRevealed(entry.target);
+          observer.unobserve(entry.target);
+        });
+      },
+      { threshold: 0.01, rootMargin: "0px 0px -8% 0px" },
     );
-    nodes.forEach((node) => observer.observe(node));
+
+    nodes.forEach((node) => {
+      if (node.hasAttribute("data-revealed")) {
+        markRevealed(node);
+        return;
+      }
+      observer.observe(node);
+    });
     return () => observer.disconnect();
   }, [page, locale, category]);
 
@@ -401,10 +499,10 @@ export default function SeafoodSite({ locale, page, category }: Props) {
 
   const homePath = routeMap[locale].home;
   const nav = [
+    { id: "holiday-menu", label: holidayCopy[locale].navMenu, href: `${homePath}#holiday-menu` },
     { id: "shop", label: t.navigation.market, href: `${homePath}#shop` },
-    { id: "reviews", label: locale === "en" ? "Reviews" : "Avis", href: `${homePath}#reviews` },
     { id: "catering", label: t.navigation.catering, href: `${homePath}#catering` },
-    { id: "faq", label: "FAQ", href: `${homePath}#faq` },
+    { id: "holiday-hours", label: holidayCopy[locale].navHours, href: `${homePath}#holiday-hours` },
     { id: "visit-us", label: t.navigation.contact, href: `${homePath}#visit-us` },
   ];
   const alternate: Locale = locale === "en" ? "fr" : "en";
@@ -424,6 +522,7 @@ export default function SeafoodSite({ locale, page, category }: Props) {
     <>
       <a className="skip-link" href="#main-content">{locale === "en" ? "Skip to content" : "Aller au contenu"}</a>
       <div className="grain" aria-hidden="true" />
+      {page === "home" || page === "menu" ? <HolidaySnow /> : null}
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }} />
       <header className={`nav-island ${headerSolid ? "nav-solid" : ""}`}>
         <Link className="brand-link" href={routeMap[locale].home}><Brand priority /></Link>
@@ -490,15 +589,6 @@ export default function SeafoodSite({ locale, page, category }: Props) {
 
 function Home({ locale }: { locale: Locale }) {
   const t = copy[locale];
-  const shopCategories = shopCategorySlugs
-    .map((slug) => marketCategories[locale].find((item) => item.slug === slug))
-    .filter((item): item is (typeof marketCategories)[Locale][number] => Boolean(item));
-
-  const categoryHref = (slug: string) => {
-    if (slug === "chef-prepared") return routeMap[locale].menu;
-    if (isMarketCategorySlug(slug)) return marketCategoryPath(locale, slug);
-    return routeMap[locale].market;
-  };
 
   return (
     <>
@@ -517,52 +607,32 @@ function Home({ locale }: { locale: Locale }) {
               ? t.hero.body.map((line) => <span className="hero-line" key={line}>{line}</span>)
               : t.hero.body}
           </p>
+          <p className="holiday-hero-ribbon">{holidayCopy[locale].ribbon}</p>
           <div className="hero-actions">
-            <a className="primary-cta" href={business.telephoneHref}>
-              {callUsLabel(locale)}
+            <a className="primary-cta" href="#holiday-menu">
+              {holidayCopy[locale].heroCta}
               <Arrow />
+            </a>
+            <a className="secondary-cta" href={business.telephoneHref}>
+              {callUsLabel(locale)}
+              <span>→</span>
             </a>
           </div>
         </div>
-        <a className="scroll-marker" href="#shop"><span />{locale === "en" ? "Discover" : "Découvrir"}</a>
+        <a className="scroll-marker" href="#holiday-menu"><span />{locale === "en" ? "Holiday menu" : "Menu des Fêtes"}</a>
       </section>
 
       <TrustMarquee locale={locale} />
 
+      <HolidayMenuSection locale={locale} />
+
+      <HolidayHoursSection locale={locale} />
+
       <section className="category-shop section-light" id="shop">
         <div className="category-shop-intro reveal">
           <h2>{t.counter.title}</h2>
-          {process.env.NODE_ENV === "production" ? (
-            <p className="category-shop-wip">
-              {locale === "en"
-                ? "Work in progress. We are currently taking pictures so we can put up all of our products and fish. It will be ready soon."
-                : "Travaux en cours. Nous prenons actuellement des photos afin de présenter tous nos produits et nos poissons. Ce sera prêt bientôt."}
-            </p>
-          ) : (
-            <p>{t.counter.body}</p>
-          )}
+          <p className="category-shop-wip">{t.counter.body}</p>
         </div>
-        {process.env.NODE_ENV !== "production" && (
-          <>
-            <div className="category-shop-grid reveal">
-              {shopCategories.map((category) => (
-                <Link className="category-card" href={categoryHref(category.slug)} key={category.slug}>
-                  <img src={categoryThumbnail(shopCategoryImages[category.slug as keyof typeof shopCategoryImages])} alt="" aria-hidden="true" width="400" height="400" loading="lazy" />
-                  <span className="category-card-label">{category.name}</span>
-                </Link>
-              ))}
-              <Link className="category-card category-card-all" href={routeMap[locale].market}>
-                <span className="category-card-label">{t.counter.viewAll} <i aria-hidden="true">→</i></span>
-              </Link>
-            </div>
-            <div className="category-shop-actions reveal">
-              <a className="order-online-cta" href={business.telephoneHref}>
-                {callUsLabel(locale)}
-                <Arrow />
-              </a>
-            </div>
-          </>
-        )}
       </section>
 
       <TrustSection locale={locale} />
@@ -575,9 +645,6 @@ function Home({ locale }: { locale: Locale }) {
           <p>{t.catering.body}</p>
           <div className="catering-actions">
             <a className="primary-cta coral-cta" href={business.telephoneHref}>{callUsLabel(locale)}<Arrow /></a>
-            <a className="catering-call-link" href={business.telephoneHref}>
-              {t.catering.secondaryPrefix} {business.telephone}
-            </a>
           </div>
         </div>
       </section>
@@ -719,7 +786,9 @@ function MenuPage({ locale }: { locale: Locale }) {
   const filtered = useMemo(() => groups.map((group) => ({ ...group, items: group.items.filter((item) => item.toLowerCase().includes(query.toLowerCase())) })).filter((group) => group.items.length), [groups, query]);
   return (
     <section className="editorial-page section-cream">
-      <div className="menu-intro reveal"><div><span className="eyebrow dark">{locale === "en" ? "Prepared in house" : "Préparé sur place"}</span><h2>{locale === "en" ? "Chef Paul’s kitchen." : "La cuisine du chef Paul."}</h2><p>{locale === "en" ? "More than 40 years of Montréal restaurant experience, now prepared fresh at the market. Availability changes daily; no fixed prices are shown online." : "Plus de 40 ans d’expérience dans les restaurants montréalais, maintenant au service de la poissonnerie. Les plats varient chaque jour; aucun prix fixe n’est affiché en ligne."}</p></div><div className="menu-search liquid-light"><label htmlFor="menu-search">{locale === "en" ? "Search the menu" : "Rechercher au menu"}</label><input id="menu-search" type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder={locale === "en" ? "Try “oysters”" : "Essayez « huîtres »"} /></div></div>
+      <HolidayMenuSection locale={locale} compact />
+      <HolidayHoursSection locale={locale} />
+      <div className="menu-intro reveal"><div><span className="eyebrow dark">{locale === "en" ? "Prepared in house" : "Préparé sur place"}</span><h2>{locale === "en" ? "Chef Paul’s kitchen." : "La cuisine du chef Paul."}</h2><p>{locale === "en" ? "More than 40 years of Montréal restaurant experience, now prepared fresh at the market. Daily dishes change with availability. The holiday menu above lists current prices." : "Plus de 40 ans d’expérience dans les restaurants montréalais, maintenant au service de la poissonnerie. Les plats du jour varient selon les arrivages. Le menu des Fêtes ci-dessus affiche les prix actuels."}</p></div><div className="menu-search liquid-light"><label htmlFor="menu-search">{locale === "en" ? "Search the menu" : "Rechercher au menu"}</label><input id="menu-search" type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder={locale === "en" ? "Try “oysters”" : "Essayez « huîtres »"} /></div></div>
       <div className="menu-groups reveal">
         {filtered.length ? filtered.map((group, index) => <section key={group.title}><header><span>0{index + 1}</span><h3>{group.title}</h3></header><ul>{group.items.map((item) => <li key={item}>{item}<span>{locale === "en" ? "Ask about today" : "Selon les arrivages"}</span></li>)}</ul></section>) : <p className="no-results">{locale === "en" ? "No menu items match that search." : "Aucun plat ne correspond à cette recherche."}</p>}
       </div>
@@ -876,7 +945,7 @@ function Visit({ locale, compact = false }: { locale: Locale; compact?: boolean 
   return (
     <section className={`visit-section ${compact ? "compact" : ""}`}>
       <div className="map-plane reveal"><div className="map-grid" aria-hidden="true" /><span className="map-water">SAINT-LAURENT</span><i className="map-pin">PS</i><a href={business.maps} target="_blank" rel="noreferrer">{t.directions} <Arrow /></a></div>
-      <div className="visit-panel reveal"><span className="eyebrow dark">{t.eyebrow}</span><h2>{t.title}</h2><address>{locale === "en" ? business.address : business.addressFr}</address><a href={business.telephoneHref}>{business.telephone}</a><a href={`mailto:${business.email}`}>{business.email}</a><div className="hours">{business.hours[locale].map((row) => <p key={row}>{row}</p>)}</div><div className="visit-actions"><a className="primary-cta dark-cta" href={business.maps} target="_blank" rel="noreferrer">{t.directions}<Arrow /></a><a href={business.telephoneHref}>{t.call} <span>→</span></a></div></div>
+      <div className="visit-panel reveal"><span className="eyebrow dark">{t.eyebrow}</span><h2>{t.title}</h2><address>{locale === "en" ? business.address : business.addressFr}</address><a href={business.telephoneHref}>{business.telephone}</a><a href={`mailto:${business.email}`}>{business.email}</a><div className="hours">{business.hours[locale].map((row) => <p key={row}>{row}</p>)}</div><div className="visit-holiday-hours"><strong>{locale === "en" ? "Holiday hours" : "Heures des Fêtes"}</strong>{holidayHours[locale].map((row) => <p key={row.date}><span>{row.date}</span><span>{row.hours}</span></p>)}</div><div className="visit-actions"><a className="primary-cta dark-cta" href={business.maps} target="_blank" rel="noreferrer">{t.directions}<Arrow /></a><a href={business.telephoneHref}>{t.call} <span>→</span></a></div></div>
     </section>
   );
 }
@@ -964,6 +1033,8 @@ function Footer({ locale }: { locale: Locale }) {
   });
   const [emailUser, emailDomain] = business.email.split("@");
   const links = [
+    { href: `${home}#holiday-menu`, label: holidayCopy[locale].navMenu },
+    { href: `${home}#holiday-hours`, label: holidayCopy[locale].navHours },
     { href: `${home}#shop`, label: t.navigation.market },
     { href: `${home}#reviews`, label: en ? "Reviews" : "Avis" },
     { href: `${home}#catering`, label: t.navigation.catering },
@@ -1013,6 +1084,11 @@ function Footer({ locale }: { locale: Locale }) {
               </div>
             ))}
           </dl>
+          <a className="footer-cta" href={`${home}#holiday-hours`}>
+            <IconClock className="footer-icon" />
+            <span>{en ? "Holiday hours" : "Heures des Fêtes"}</span>
+            <i aria-hidden="true">→</i>
+          </a>
         </section>
 
         <nav className="footer-col" aria-label={en ? "Footer navigation" : "Navigation du pied de page"}>
