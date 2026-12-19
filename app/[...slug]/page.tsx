@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { headers } from "next/headers";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import SeafoodSite from "@/components/SeafoodSite";
 import {
   isMarketCategorySlug,
@@ -111,5 +111,6 @@ export default async function LocalizedPage({ params }: { params: Promise<{ slug
   const { slug } = await params;
   const route = resolveRoute(slug);
   if (!route) notFound();
+  if (route.page === "quote") redirect(routeMap[route.locale].catering);
   return <SeafoodSite locale={route.locale} page={route.page} category={route.category} />;
 }
