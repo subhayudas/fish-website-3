@@ -6,6 +6,7 @@ import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
 import { business, categoryPlaceholderProducts, copy, faqItems, holidayCopy, holidayHours, holidayMenu, isMarketCategorySlug, Locale, marketCategories, marketCategoryPath, MarketCategorySlug, menuGroups, PageKey, photographyCredits, routeMap, shopCategoryImages, trustSection } from "@/lib/content";
 import { readStoredLocale, restoreStashedScrollPosition, stashScrollPosition, writeStoredLocale } from "@/lib/locale";
 import HolidayBackground from "@/components/HolidayBackground";
+import LanguageGate, { Brand } from "@/components/LanguageGate";
 
 const pageHero = {
   market: { image: "/sherbrooke/salmon.webp", en: ["The market", "Today’s sea, selected by hand."], fr: ["La poissonnerie", "La mer du jour, choisie à la main."] },
@@ -356,41 +357,6 @@ function TrustSection({ locale }: { locale: Locale }) {
         </a>
       </div>
     </section>
-  );
-}
-
-function Brand() {
-  return (
-    <span className="ps-brand">
-      <img src="/sherbrooke/wordmark.webp" alt="Poissonnerie Sherbrooke" width="2940" height="881" />
-    </span>
-  );
-}
-
-function LanguageGate({
-  onChoose,
-}: {
-  onChoose: (locale: Locale) => void;
-}) {
-  return (
-    <div className="language-gate" role="dialog" aria-modal="true" aria-labelledby="language-gate-title">
-      <div className="language-gate-card">
-        <Brand />
-        <p className="language-gate-eyebrow">Poissonnerie Sherbrooke · Montréal</p>
-        <h2 id="language-gate-title">
-          Choose your language
-          <span>Choisissez votre langue</span>
-        </h2>
-        <div className="language-gate-actions">
-          <button type="button" className="language-gate-option" onClick={() => onChoose("en")}>
-            English
-          </button>
-          <button type="button" className="language-gate-option" onClick={() => onChoose("fr")}>
-            Français
-          </button>
-        </div>
-      </div>
-    </div>
   );
 }
 

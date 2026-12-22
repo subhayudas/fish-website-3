@@ -1,17 +1,34 @@
 "use client";
 
-import { useEffect } from "react";
-import { readStoredLocale } from "@/lib/locale";
+import { useEffect, useState } from "react";
+import LanguageGate from "@/components/LanguageGate";
+import { readStoredLocale, writeStoredLocale } from "@/lib/locale";
+import type { Locale } from "@/lib/content";
 
 export default function RootPage() {
+  const [ready, setReady] = useState(false);
+
   useEffect(() => {
     const stored = readStoredLocale();
-    window.location.replace(stored === "fr" ? "/fr" : "/en");
+    if (stored) {
+      window.location.replace(stored === "fr" ? "/fr" : "/en");
+      return;
+    }
+    setReady(true);
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = "";
+    };
   }, []);
 
+  function choose(locale: Locale) {
+    writeStoredLocale(locale);
+    window.location.replace(locale === "fr" ? "/fr" : "/en");
+  }
+
   return (
-    <main style={{ minHeight: "100dvh", background: "#031923" }} aria-busy="true">
-      <span className="visually-hidden">Loading…</span>
+    <main className="language-landing" aria-busy={!ready}>
+      {ready ? <LanguageGate onChoose={choose} /> : <span className="visually-hidden">Loading…</span>}
     </main>
   );
 }
