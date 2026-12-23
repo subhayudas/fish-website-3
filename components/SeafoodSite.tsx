@@ -9,6 +9,7 @@ import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
 import { business, categoryPlaceholderProducts, copy, faqItems, holidayCopy, holidayHours, holidayMenu, isMarketCategorySlug, Locale, marketCategories, marketCategoryPath, MarketCategorySlug, menuGroups, PageKey, photographyCredits, routeMap, shopCategoryImages, trustSection } from "@/lib/content";
 import { readStoredLocale, restoreStashedScrollPosition, stashScrollPosition, writeStoredLocale } from "@/lib/locale";
 import HolidayBackground from "@/components/HolidayBackground";
+import { Brand } from "@/components/LanguageGate";
 
 const pageHero = {
   market: { image: "/sherbrooke/salmon.webp", en: ["The market", "Today’s sea, selected by hand."], fr: ["La poissonnerie", "La mer du jour, choisie à la main."] },
@@ -368,14 +369,6 @@ function TrustSection({ locale }: { locale: Locale }) {
         </a>
       </div>
     </section>
-  );
-}
-
-function Brand({ priority = false }: { priority?: boolean }) {
-  return (
-    <span className="ps-brand">
-      <img src="/sherbrooke/wordmark-640.webp" alt="Poissonnerie Sherbrooke" width="640" height="192" fetchPriority={priority ? "high" : undefined} />
-    </span>
   );
 }
 

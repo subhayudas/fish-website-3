@@ -48,14 +48,12 @@ test("server-renders the localized homepage with optimized discovery hints", asy
   assert.doesNotMatch(response.headers.get("link") ?? "", /as=font/);
 });
 
-test("bare-domain entry redirects before hydration using the request language", async () => {
-  const french = await render("/", { "accept-language": "fr-CA,fr;q=0.9,en;q=0.8" });
-  assert.equal(french.status, 307);
-  assert.equal(new URL(french.headers.get("location")).pathname, "/fr");
-
-  const english = await render("/", { "accept-language": "en-CA,en;q=0.9" });
-  assert.equal(english.status, 307);
-  assert.equal(new URL(english.headers.get("location")).pathname, "/en");
+test("bare-domain entry serves the language landing page instead of redirecting", async () => {
+  for (const language of ["fr-CA,fr;q=0.9,en;q=0.8", "en-CA,en;q=0.9"]) {
+    const response = await render("/", { "accept-language": language });
+    assert.equal(response.status, 200);
+    assert.match(await response.text(), /class="language-landing"/);
+  }
 });
 
 test("ships compact mobile and social-preview assets with cache rules", async () => {
